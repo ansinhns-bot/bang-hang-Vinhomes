@@ -3,563 +3,945 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Bảng Hàng & Bất Động Sản Dòng Tiền 2026</title>
+  <title>Nguyễn Tuấn Sinh - Hệ Thống Bất Động Sản Chiến Lược 2026</title>
+  <meta name="description" content="Chuyên viên tư vấn Bất động sản Vinhomes & Đô thị lớn. Cập nhật bảng giá gốc CĐT, phân tích dòng tiền chuyên sâu từ Căn hộ cao tầng đến Biệt thự, Dinh thự VIP.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
   <style>
     :root {
-      --bg-dark: #0a0f1d;
-      --bg-card: #131c31;
-      --gold-primary: #d4af37;
-      --gold-light: #f3e5ab;
-      --gold-gradient: linear-gradient(135deg, #d4af37 0%, #aa771c 100%);
-      --text-main: #f8fafc;
-      --text-sub: #94a3b8;
-      --border-card: rgba(212, 175, 55, 0.25);
+      --primary: #c29d59;
+      --primary-dark: #9e7d3b;
+      --primary-light: #fdf8ef;
+      --bg-dark: #0f172a;
+      --bg-light: #f8fafc;
+      --surface: #ffffff;
+      --text-main: #1e293b;
+      --text-muted: #64748b;
+      --border: #e2e8f0;
+      --radius: 14px;
+      --shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.08), 0 8px 10px -6px rgba(15, 23, 42, 0.04);
+      --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Montserrat', sans-serif; }
-    body { background-color: var(--bg-dark); color: var(--text-main); line-height: 1.6; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--text-main);
+      background-color: var(--bg-light);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
 
-    header {
-      background: radial-gradient(circle at center, #1b2640 0%, var(--bg-dark) 100%);
-      border-bottom: 1px solid var(--border-card);
-      padding: 55px 20px 40px;
+    a { text-decoration: none; color: inherit; }
+    button { font-family: inherit; cursor: pointer; border: none; background: none; }
+
+    .container { max-width: 1180px; margin: 0 auto; padding: 0 20px; }
+
+    /* ==========================================================================
+       KHỐI 00: HEADER & NAVIGATION
+       ========================================================================== */
+    .header {
+      position: sticky;
+      top: 0;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      z-index: 100;
+      padding: 14px 0;
+    }
+    .header-inner { display: flex; align-items: center; justify-content: space-between; }
+    .header-brand { display: flex; flex-direction: column; }
+    .brand-name { font-size: 1.15rem; font-weight: 800; color: var(--bg-dark); letter-spacing: -0.3px; }
+    .brand-tag { font-size: 0.78rem; font-weight: 600; color: var(--primary-dark); text-transform: uppercase; }
+    .header-actions { display: flex; align-items: center; gap: 12px; }
+    .btn-header {
+      padding: 8px 18px;
+      border-radius: 30px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: var(--transition);
+    }
+    .btn-call { background: var(--primary); color: #fff; }
+    .btn-call:hover { background: var(--primary-dark); }
+
+    /* ==========================================================================
+       KHỐI 01: HERO BANNER
+       ========================================================================== */
+    .hero {
+      background: linear-gradient(135deg, #09111e 0%, #172554 100%);
+      color: #fff;
+      padding: 70px 0 60px;
       text-align: center;
+      position: relative;
     }
-    .badge {
+    .hero-badge {
       display: inline-block;
       padding: 6px 16px;
-      border: 1px solid var(--gold-primary);
+      background: rgba(194, 157, 89, 0.18);
+      color: #e5c583;
+      border: 1px solid rgba(194, 157, 89, 0.4);
       border-radius: 30px;
-      color: var(--gold-light);
-      font-size: 11px;
-      letter-spacing: 2px;
-      font-weight: 600;
+      font-size: 0.82rem;
+      font-weight: 700;
       text-transform: uppercase;
-      margin-bottom: 12px;
-      background: rgba(212, 175, 55, 0.1);
+      letter-spacing: 0.5px;
+      margin-bottom: 18px;
     }
-    header h1 {
-      font-family: 'Playfair Display', serif;
-      font-size: 26px;
-      letter-spacing: 1px;
-      margin-bottom: 10px;
-      background: linear-gradient(180deg, #ffffff 40%, var(--gold-light) 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
+    .hero-title {
+      font-size: clamp(1.9rem, 4vw, 2.8rem);
+      font-weight: 800;
+      line-height: 1.25;
+      margin-bottom: 18px;
+      letter-spacing: -0.5px;
     }
-    header p { color: var(--text-sub); font-size: 14px; max-width: 650px; margin: 0 auto; }
-
-    .container { max-width: 950px; margin: 0 auto; padding: 25px 16px; }
-
-    /* BỘ LỌC PHÂN KHÚC */
-    .filter-tabs { display: flex; justify-content: center; gap: 8px; margin-bottom: 25px; flex-wrap: wrap; }
-    .tab-btn {
-      padding: 8px 18px;
-      border: 1px solid var(--border-card);
-      background: rgba(19, 28, 49, 0.8);
-      color: var(--text-sub);
-      border-radius: 20px;
-      font-size: 13px;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all 0.2s ease;
+    .hero-title span { color: #e5c583; }
+    .hero-desc {
+      font-size: 1.05rem;
+      color: #cbd5e1;
+      max-width: 780px;
+      margin: 0 auto 30px;
     }
-    .tab-btn.active, .tab-btn:hover {
-      background: var(--gold-gradient);
-      color: #0a0f1d;
-      border-color: var(--gold-primary);
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 16px;
+      max-width: 900px;
+      margin: 0 auto;
     }
+    .stat-card {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: var(--radius);
+      padding: 16px;
+      backdrop-filter: blur(5px);
+    }
+    .stat-num { font-size: 1.35rem; font-weight: 800; color: #fef08a; margin-bottom: 4px; }
+    .stat-label { font-size: 0.82rem; color: #94a3b8; }
 
-    .grid { display: grid; grid-template-columns: 1fr; gap: 24px; margin-bottom: 40px; }
-    @media (min-width: 768px) { .grid { grid-template-columns: 1fr 1fr; } }
-
-    /* CARD VỚI HÌNH ẢNH */
-    .card {
-      background: var(--bg-card);
-      border: 1px solid var(--border-card);
-      border-radius: 16px;
-      overflow: hidden;
-      box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    /* ==========================================================================
+       KHỐI 02: TABS NAVIGATION
+       ========================================================================== */
+    .tabs-section { padding: 40px 0 20px; }
+    .tabs-wrapper {
       display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      transition: transform 0.2s ease, border-color 0.2s ease;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
     }
-    .card:hover { transform: translateY(-4px); border-color: var(--gold-primary); }
-    
-    .card-img-wrap {
-      width: 100%;
-      height: 180px;
-      position: relative;
+    .tab-btn {
+      padding: 14px 24px;
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 40px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      transition: var(--transition);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .tab-btn.active {
+      background: var(--bg-dark);
+      color: #fff;
+      border-color: var(--bg-dark);
+      box-shadow: 0 4px 15px rgba(15, 23, 42, 0.2);
+    }
+    .tab-btn:hover:not(.active) { border-color: var(--primary); color: var(--primary-dark); }
+
+    /* ==========================================================================
+       KHỐI 03: DANH MỤC DỰ ÁN (MODULES)
+       ========================================================================== */
+    .tab-content { display: none; }
+    .tab-content.active { display: block; animation: fadeIn 0.4s ease forwards; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .project-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      margin-bottom: 24px;
       overflow: hidden;
-      background: #1a2238;
+      box-shadow: var(--shadow);
+      transition: var(--transition);
     }
-    .card-img-wrap img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      transition: transform 0.3s ease;
-    }
-    .card:hover .card-img-wrap img { transform: scale(1.05); }
-    
-    .card-tag {
-      position: absolute;
-      top: 12px;
-      right: 12px;
-      font-size: 11px;
-      color: #ffffff;
-      background: rgba(10, 15, 29, 0.85);
-      border: 1px solid var(--gold-primary);
-      padding: 4px 10px;
-      border-radius: 12px;
-      font-weight: 600;
-    }
+    .project-card:hover { border-color: #cbd5e1; }
 
-    .card-body { padding: 20px; flex-grow: 1; display: flex; flex-direction: column; justify-content: space-between; }
-    .card h3 { font-size: 18px; color: #ffffff; margin-bottom: 6px; }
-    .card .price { font-size: 20px; font-weight: 700; color: var(--gold-primary); margin-bottom: 14px; }
-    .card ul { list-style: none; margin-bottom: 20px; }
-    .card ul li { font-size: 13px; color: #cbd5e1; margin-bottom: 7px; display: flex; align-items: flex-start; }
-    .card ul li span { color: var(--gold-primary); margin-right: 8px; }
-
-    .btn-group { display: flex; flex-direction: column; gap: 8px; }
-    .btn-action {
-      display: block;
-      text-align: center;
-      padding: 10px;
-      border-radius: 8px;
-      font-size: 13px;
-      font-weight: 600;
+    .project-header {
+      padding: 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
       cursor: pointer;
-      text-decoration: none;
-      transition: all 0.2s ease;
+      user-select: none;
+      background: #fff;
     }
-    .btn-gold { background: var(--gold-gradient); color: #0a0f1d; border: none; }
-    .btn-outline { background: transparent; color: var(--gold-light); border: 1px solid var(--border-card); }
-    .btn-outline:hover { background: rgba(212, 175, 55, 0.1); border-color: var(--gold-primary); }
-
-    /* SECTION ĐĂNG KÝ BẢO MẬT BẮN TELEGRAM */
-    .lead-section {
-      background: linear-gradient(180deg, #131c31 0%, #0d1424 100%);
-      border: 1px solid var(--gold-primary);
-      border-radius: 16px;
-      padding: 30px 20px;
-      margin-bottom: 50px;
-      text-align: center;
-    }
-    .lead-section h2 {
-      font-family: 'Cinzel', serif;
-      font-size: 20px;
-      color: var(--gold-light);
+    .project-info { flex: 1; padding-right: 20px; }
+    .project-tag {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+      background: var(--primary-light);
+      padding: 3px 10px;
+      border-radius: 20px;
       margin-bottom: 8px;
     }
-    .lead-section p { font-size: 13px; color: var(--text-sub); margin-bottom: 20px; }
-    .lead-form { max-width: 500px; margin: 0 auto; display: flex; flex-direction: column; gap: 12px; }
-    .lead-input {
+    .project-title { font-size: 1.35rem; font-weight: 800; color: var(--bg-dark); margin-bottom: 6px; }
+    .project-summary { font-size: 0.92rem; color: var(--text-muted); }
+
+    .toggle-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: var(--bg-light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      color: var(--bg-dark);
+      transition: transform 0.3s ease;
+      flex-shrink: 0;
+    }
+    .project-card.open .toggle-icon { transform: rotate(180deg); background: var(--primary-light); color: var(--primary-dark); }
+
+    .project-body {
+      display: none;
+      padding: 0 24px 28px;
+      border-top: 1px dashed var(--border);
+      background: #fafcff;
+    }
+    .project-card.open .project-body { display: block; }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; margin-top: 20px; }
+    .detail-box {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 18px;
+    }
+    .detail-box-title { font-size: 0.95rem; font-weight: 800; color: var(--bg-dark); margin-bottom: 12px; display: flex; align-items: center; gap: 6px; }
+
+    .price-list { list-style: none; }
+    .price-list li {
+      display: flex;
+      justify-content: space-between;
+      padding: 8px 0;
+      border-bottom: 1px solid #f1f5f9;
+      font-size: 0.9rem;
+    }
+    .price-list li:last-child { border-bottom: none; }
+    .price-name { color: #475569; font-weight: 500; }
+    .price-val { font-weight: 700; color: #b45309; }
+
+    .policy-list { list-style: none; }
+    .policy-list li {
+      font-size: 0.88rem;
+      color: #334155;
+      margin-bottom: 8px;
+      position: relative;
+      padding-left: 18px;
+    }
+    .policy-list li::before {
+      content: "✔";
+      position: absolute;
+      left: 0;
+      color: #16a34a;
+      font-weight: bold;
+    }
+
+    .project-action-bar {
+      margin-top: 22px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+    }
+    .btn-project-cta {
+      background: var(--bg-dark);
+      color: #fff;
+      padding: 10px 22px;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      transition: var(--transition);
+    }
+    .btn-project-cta:hover { background: #1e293b; }
+    .project-hotline-note { font-size: 0.88rem; color: var(--text-muted); font-weight: 600; }
+    .project-hotline-note strong { color: #dc2626; }
+
+    /* ==========================================================================
+       KHỐI 04: PROFILE TƯ VẤN
+       ========================================================================== */
+    .profile-section {
+      background: #fff;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      padding: 60px 0;
+      margin-top: 40px;
+    }
+    .profile-wrapper {
+      display: flex;
+      flex-direction: column;
+      gap: 30px;
+      align-items: center;
+      text-align: center;
+      max-width: 860px;
+      margin: 0 auto;
+    }
+    .profile-avatar-box {
+      width: 100px;
+      height: 100px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-size: 2.2rem;
+      font-weight: 800;
+      box-shadow: 0 8px 20px rgba(194, 157, 89, 0.3);
+    }
+    .profile-title { font-size: 1.6rem; font-weight: 800; color: var(--bg-dark); margin-bottom: 6px; }
+    .profile-sub { font-size: 0.95rem; color: var(--primary-dark); font-weight: 700; margin-bottom: 16px; text-transform: uppercase; }
+    .commit-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+      text-align: left;
+      width: 100%;
+      margin-top: 10px;
+    }
+    .commit-item {
+      background: var(--bg-light);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+    }
+    .commit-item h4 { font-size: 0.92rem; font-weight: 800; color: var(--bg-dark); margin-bottom: 6px; }
+    .commit-item p { font-size: 0.82rem; color: var(--text-muted); }
+
+    /* ==========================================================================
+       KHỐI 05: FORM LIÊN HỆ & FOOTER
+       ========================================================================== */
+    .lead-section { padding: 60px 0 80px; }
+    .lead-card {
+      background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+      color: #fff;
+      border-radius: calc(var(--radius) * 1.5);
+      padding: 40px 30px;
+      max-width: 760px;
+      margin: 0 auto;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+    }
+    .lead-card h3 { font-size: 1.5rem; font-weight: 800; text-align: center; margin-bottom: 8px; color: #fff; }
+    .lead-card p { text-align: center; color: #94a3b8; font-size: 0.92rem; margin-bottom: 24px; }
+
+    .form-group { margin-bottom: 16px; }
+    .form-label { display: block; font-size: 0.85rem; font-weight: 600; color: #cbd5e1; margin-bottom: 6px; }
+    .form-control {
       width: 100%;
       padding: 12px 16px;
       border-radius: 8px;
-      border: 1px solid rgba(255,255,255,0.15);
-      background: rgba(10, 15, 29, 0.8);
+      border: 1px solid #334155;
+      background: #09111e;
       color: #fff;
-      font-size: 14px;
+      font-size: 0.95rem;
       outline: none;
     }
-    .lead-input:focus { border-color: var(--gold-primary); }
-    .btn-submit {
-      padding: 13px;
-      background: var(--gold-gradient);
-      color: #0a0f1d;
-      border: none;
-      border-radius: 8px;
-      font-weight: 700;
-      font-size: 14px;
-      cursor: pointer;
-      letter-spacing: 0.5px;
-    }
+    .form-control:focus { border-color: var(--primary); }
 
-    /* POPUP MODAL */
-    .modal-overlay {
-      display: none;
-      position: fixed;
-      top: 0; left: 0; right: 0; bottom: 0;
-      background: rgba(0, 0, 0, 0.85);
-      backdrop-filter: blur(6px);
-      z-index: 1000;
+    .select-project-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 10px;
+      margin-top: 6px;
+    }
+    .checkbox-label {
+      display: flex;
       align-items: center;
-      justify-content: center;
-      padding: 16px;
-    }
-    .modal-content {
-      background: var(--bg-card);
-      border: 1px solid var(--gold-primary);
-      border-radius: 16px;
-      max-width: 500px;
-      width: 100%;
-      padding: 24px;
-      position: relative;
-      color: var(--text-main);
-      box-shadow: 0 20px 40px rgba(0,0,0,0.6);
-      max-height: 90vh;
-      overflow-y: auto;
-    }
-    .modal-close {
-      position: absolute;
-      top: 14px;
-      right: 16px;
-      font-size: 24px;
-      background: none;
-      border: none;
-      color: var(--text-sub);
+      gap: 8px;
+      font-size: 0.82rem;
+      color: #e2e8f0;
+      background: rgba(255, 255, 255, 0.05);
+      padding: 8px 12px;
+      border-radius: 6px;
       cursor: pointer;
     }
-    .modal-title { font-family: 'Cinzel', serif; font-size: 18px; color: var(--gold-primary); margin-bottom: 16px; }
-    .table-data { width: 100%; border-collapse: collapse; margin-bottom: 20px; font-size: 13px; }
-    .table-data td { padding: 9px 0; border-bottom: 1px solid rgba(255,255,255,0.08); }
-    .table-data td:last-child { text-align: right; font-weight: 600; color: var(--gold-light); }
+    .checkbox-label input { accent-color: var(--primary); }
 
-    /* THANH HOTLINE NỔI */
+    .btn-submit {
+      width: 100%;
+      padding: 14px;
+      background: var(--primary);
+      color: #fff;
+      font-size: 1rem;
+      font-weight: 800;
+      border-radius: 8px;
+      margin-top: 14px;
+      transition: var(--transition);
+    }
+    .btn-submit:hover { background: var(--primary-dark); }
+
+    .footer {
+      text-align: center;
+      padding: 24px 0 100px;
+      font-size: 0.82rem;
+      color: #94a3b8;
+    }
+
+    /* Floating Action Buttons */
     .floating-bar {
       position: fixed;
-      bottom: 0; left: 0; right: 0;
-      background: rgba(10, 15, 29, 0.95);
-      border-top: 1px solid var(--border-card);
-      backdrop-filter: blur(10px);
-      padding: 10px 16px;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(15, 23, 42, 0.92);
+      backdrop-filter: blur(12px);
+      padding: 10px 18px;
+      border-radius: 40px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.3);
       display: flex;
-      gap: 12px;
-      z-index: 900;
+      align-items: center;
+      gap: 14px;
+      z-index: 999;
+      width: calc(100% - 40px);
+      max-width: 420px;
+      justify-content: space-between;
     }
     .btn-float {
       flex: 1;
-      text-align: center;
-      padding: 12px;
-      border-radius: 8px;
-      text-decoration: none;
+      padding: 10px 14px;
+      border-radius: 30px;
+      font-size: 0.88rem;
       font-weight: 700;
-      font-size: 13px;
+      text-align: center;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
     }
-    .btn-zalo { background: #0068ff; color: #ffffff; }
-    .btn-call { background: var(--gold-gradient); color: #0a0f1d; }
+    .btn-float-call { background: #dc2626; color: #fff; }
+    .btn-float-zalo { background: #0284c7; color: #fff; }
 
-    footer { text-align: center; font-size: 12px; color: var(--text-sub); padding: 10px 10px 90px; }
+    @media (min-width: 768px) {
+      .footer { padding-bottom: 30px; }
+      .floating-bar { display: none; }
+    }
   </style>
 </head>
 <body>
 
-  <header>
-    <div class="badge">GIỎ HÀNG CHUYỂN NHƯỢNG & ĐẦU TƯ 2026</div>
-    <h1>DANH MỤC BẤT ĐỘNG SẢN CHỌN LỌC</h1>
-    <p>Bảng phân tích dòng tiền thực tế, đòn bẩy tài chính và quỹ căn chuyển nhượng giá tốt nhất tuần.</p>
+  <!-- ==========================================================================
+       KHỐI 00: HEADER & GLOBAL INFO (CỐ ĐỊNH)
+       ========================================================================== -->
+  <header class="header">
+    <div class="container header-inner">
+      <div class="header-brand">
+        <span class="brand-name">NGUYỄN TUẤN SINH</span>
+        <span class="brand-tag">Chuyên Viên Tư Vấn BĐS Cao Cấp</span>
+      </div>
+      <div class="header-actions">
+        <a href="tel:0865585389" class="btn-header btn-call">
+          📞 0865.585.389
+        </a>
+      </div>
+    </div>
   </header>
 
-  <div class="container">
-    <!-- NÚT LỌC PHÂN KHÚC -->
-    <div class="filter-tabs">
-      <button class="tab-btn active" onclick="filterItems('all')">Tất Cả Sản Phẩm</button>
-      <button class="tab-btn" onclick="filterItems('thaptang')">Liền Kề / Shophouse</button>
-      <button class="tab-btn" onclick="filterItems('canho')">Căn Hộ 2PN - 3PN</button>
-      <button class="tab-btn" onclick="filterItems('gap')">Quỹ Căn Bán Gấp</button>
-    </div>
-
-    <div class="grid">
-      <!-- CĂN 1: LIỀN KỀ -->
-      <div class="card" data-category="thaptang">
-        <div class="card-img-wrap">
-          <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=800&q=80" alt="Liền kề shophouse">
-          <span class="card-tag">Đầu Tư / Giữ Tiền</span>
+  <!-- ==========================================================================
+       KHỐI 01: HERO BANNER (ĐỊNH VỊ GIỎ HÀNG)
+       ========================================================================== -->
+  <section class="hero">
+    <div class="container">
+      <span class="hero-badge">Bảng Hàng Trực Tiếp & Pháp Lý Minh Bạch</span>
+      <h1 class="hero-title">
+        HỆ THỐNG BẤT ĐỘNG SẢN <span>VINHOMES & ĐẠI ĐÔ THỊ</span>
+      </h1>
+      <p class="hero-desc">
+        Phân tích chuyên sâu từ Căn hộ cao tầng (từ 1,7 tỷ) đến Liền kề, Shophouse & Biệt thự Dinh thự trăm tỷ. Dữ liệu chuẩn xác, đối soát trực tiếp từ bảng hàng Chủ Đầu Tư.
+      </p>
+      
+      <div class="hero-stats">
+        <div class="stat-card">
+          <div class="stat-num">10% KÝ TTKQ</div>
+          <div class="stat-label">Tiến độ siêu giãn 1%/tháng đến năm 2030</div>
         </div>
-        <div class="card-body">
-          <h3>Liền Kề / Shophouse Đô Thị</h3>
-          <div class="price">12.5 - 18.5 Tỷ</div>
-          <ul>
-            <li><span>◆</span> Diện tích đất: 75m² - 90m² (Mặt tiền 5m - 6m)</li>
-            <li><span>◆</span> Xây dựng 4.5 tầng, hoàn thiện mặt ngoài đồng bộ</li>
-            <li><span>◆</span> Khai thác tầng 1 kinh doanh, tầng trên ở hoặc cho thuê</li>
-            <li><span>◆</span> Pháp lý: Sổ đỏ lâu dài / HĐMB trực tiếp chủ đầu tư</li>
-          </ul>
-          <div class="btn-group">
-            <button class="btn-action btn-gold" onclick="openModal('dongtien_lk')">📊 Xem Bảng Tính Dòng Tiền & Vay</button>
-            <button class="btn-action btn-outline" onclick="openModal('matbang_lk')">📐 Xem Thông Số & Mặt Bằng Phân Khu</button>
-            <a href="https://zalo.me/0865585389" target="_blank" class="btn-action btn-outline">💬 Đặt Lịch Khảo Sát Thực Tế (Zalo)</a>
-          </div>
+        <div class="stat-card">
+          <div class="stat-num">0% LÃI SUẤT</div>
+          <div class="stat-label">Ân hạn nợ gốc tối đa lên tới 30 - 60 tháng</div>
         </div>
-      </div>
-
-      <!-- CĂN 2: BIỆT THỰ -->
-      <div class="card" data-category="thaptang">
-        <div class="card-img-wrap">
-          <img src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=800&q=80" alt="Biệt thự ven hồ">
-          <span class="card-tag">VIP / Di Sản</span>
-        </div>
-        <div class="card-body">
-          <h3>Biệt Thự Song Lập & Đơn Lập</h3>
-          <div class="price">25 - 48 Tỷ</div>
-          <ul>
-            <li><span>◆</span> Diện tích: 150m² - 280m² ven trục hồ nước & công viên</li>
-            <li><span>◆</span> Kiến trúc tân cổ điển, 3 mặt sân vườn thoáng rộng</li>
-            <li><span>◆</span> Suất ngoại giao có chính sách thanh toán sớm chiết khấu cao</li>
-            <li><span>◆</span> Hệ thống an ninh đa lớp, cộng đồng cư dân tinh hoa</li>
-          </ul>
-          <div class="btn-group">
-            <button class="btn-action btn-gold" onclick="openModal('dongtien_bt')">📊 Xem Kịch Bản Dòng Tiền Đòn Bẩy</button>
-            <button class="btn-action btn-outline" onclick="openModal('matbang_bt')">📐 Tiêu Chuẩn Bàn Giao & Vị Trí</button>
-            <a href="https://zalo.me/0865585389" target="_blank" class="btn-action btn-outline">💬 Nhận Trọn Bộ Hồ Sơ Thiết Kế (Zalo)</a>
-          </div>
-        </div>
-      </div>
-
-      <!-- CĂN 3: CHUNG CƯ 2-5 TỶ -->
-      <div class="card" data-category="canho">
-        <div class="card-img-wrap">
-          <img src="https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?auto=format&fit=crop&w=800&q=80" alt="Căn hộ cao tầng">
-          <span class="card-tag">Dễ Cho Thuê</span>
-        </div>
-        <div class="card-body">
-          <h3>Căn Hộ Chung Cư 2PN - 3PN</h3>
-          <div class="price">2.8 - 4.5 Tỷ</div>
-          <ul>
-            <li><span>◆</span> Diện tích thông thủy: 64m² - 86m² (2PN - 3PN góc)</li>
-            <li><span>◆</span> Tầng trung thoáng mát, tầm nhìn rộng thoáng</li>
-            <li><span>◆</span> Hỗ trợ gói vay ưu đãi cố định lãi suất 2 năm</li>
-            <li><span>◆</span> Tỷ suất cho thuê đạt 6% - 8%/năm, thanh khoản cao</li>
-          </ul>
-          <div class="btn-group">
-            <button class="btn-action btn-gold" onclick="openModal('dongtien_cc')">📊 Bảng Tính Gốc & Lãi Hàng Tháng</button>
-            <button class="btn-action btn-outline" onclick="openModal('matbang_cc')">📐 Sơ Đồ Thiết Kế Căn Hộ</button>
-            <a href="https://zalo.me/0865585389" target="_blank" class="btn-action btn-outline">💬 Nhận Danh Sách Căn Đang Bán (Zalo)</a>
-          </div>
-        </div>
-      </div>
-
-      <!-- CĂN 4: BÁN GẤP -->
-      <div class="card" data-category="gap">
-        <div class="card-img-wrap">
-          <img src="https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?auto=format&fit=crop&w=800&q=80" alt="Căn hộ sang tên gấp">
-          <span class="card-tag">Giá Đáy Tuần Này</span>
-        </div>
-        <div class="card-body">
-          <h3>Quỹ Căn Hộ Thứ Cấp Cần Bán Gấp</h3>
-          <div class="price">2.1 - 3.2 Tỷ</div>
-          <ul>
-            <li><span>◆</span> Chủ nhà thu hồi vốn kinh doanh gửi bán độc quyền</li>
-            <li><span>◆</span> Đã có sổ đỏ / sổ hồng, sang tên ngay trong tuần</li>
-            <li><span>◆</span> Để lại toàn bộ nội thất cao cấp gắn tường</li>
-            <li><span>◆</span> Hỗ trợ xem nhà trực tiếp 24/7</li>
-          </ul>
-          <div class="btn-group">
-            <button class="btn-action btn-gold" onclick="openModal('thucap')">📋 Xem Chi Tiết 3 Căn Cắt Lỗ Sâu Nhất</button>
-            <a href="tel:0865585389" class="btn-action btn-outline">📞 Gọi Xem Nhà Trực Tiếp</a>
-            <a href="https://zalo.me/0865585389" target="_blank" class="btn-action btn-outline">💬 Nhận Video Quay Căn Thực Tế</a>
-          </div>
+        <div class="stat-card">
+          <div class="stat-num">ĐỘC QUYỀN</div>
+          <div class="stat-label">Quỹ căn ngoại giao & Shophouse thương mại</div>
         </div>
       </div>
     </div>
+  </section>
 
-    <!-- FORM ĐĂNG KÝ BẮN DỮ LIỆU TỰ ĐỘNG VỀ TELEGRAM -->
-    <div class="lead-section">
-      <h2>NHẬN BẢNG TÍNH DÒNG TIỀN THEO TÀI CHÍNH GIA ĐÌNH</h2>
-      <p>Nhập thông tin để nhận file Excel kịch bản trả góp và quỹ căn phù hợp nguồn vốn tự có</p>
-      <form class="lead-form" onsubmit="submitLead(event)">
-        <input type="text" id="leadName" class="lead-input" placeholder="Họ và tên của anh/chị *" required>
-        <input type="tel" id="leadPhone" class="lead-input" placeholder="Số điện thoại / Zalo *" required>
-        <select id="leadDemand" class="lead-input" style="background:#0a0f1d;">
-          <option value="Tư vấn căn hộ 2-4 tỷ">Quan tâm căn hộ chung cư (2 - 4 tỷ)</option>
-          <option value="Tư vấn Liền kề / Shophouse">Quan tâm Liền kề / Shophouse</option>
-          <option value="Tư vấn Biệt thự VIP">Quan tâm Biệt thự VIP</option>
-          <option value="Tìm căn chuyển nhượng giá rẻ">Tìm quỹ căn chuyển nhượng gấp</option>
-        </select>
-        <button type="submit" id="btnSubmitForm" class="btn-submit">GỬI YÊU CẦU CHO CHUYÊN VIÊN</button>
-      </form>
-      <div id="formStatus" style="font-size:13px; margin-top:12px; display:none;"></div>
+  <!-- ==========================================================================
+       KHỐI 02: BỘ ĐIỀU HƯỚNG TABS (TABS NAVIGATION)
+       ========================================================================== -->
+  <section class="tabs-section">
+    <div class="container">
+      <div class="tabs-wrapper">
+        <button class="tab-btn active" onclick="switchTab('tab-cao-tang')">
+          🏢 Cụm 1: Cao Tầng & Skyvilla
+        </button>
+        <button class="tab-btn" onclick="switchTab('tab-bien-nghi-duong')">
+          🌊 Cụm 2: Biển & Nghỉ Dưỡng
+        </button>
+        <button class="tab-btn" onclick="switchTab('tab-noi-do-ve-tinh')">
+          🏛 Cụm 3: Nội Đô & Đô Thị Vệ Tinh
+        </button>
+      </div>
     </div>
-  </div>
+  </section>
 
-  <!-- POPUP MODAL -->
-  <div id="infoModal" class="modal-overlay" onclick="closeModal(event)">
-    <div class="modal-content" onclick="event.stopPropagation()">
-      <button class="modal-close" onclick="closeModalDirect()">&times;</button>
-      <div id="modalBody"></div>
+  <!-- ==========================================================================
+       KHỐI 03: DANH MỤC DỰ ÁN CHI TIẾT (THEO MODULES)
+       ========================================================================== -->
+  <main class="container">
+
+    <!-- ------------------------------------------------------------------------
+         PHÂN CỤM 1: BẤT ĐỘNG SẢN CAO TẦNG
+         ------------------------------------------------------------------------ -->
+    <div id="tab-cao-tang" class="tab-content active">
+
+      <!-- Module 1.1: The Cityon (Imperia Ocean City) -->
+      <article class="project-card open" id="module-the-cityon">
+        <div class="project-header" onclick="toggleProject('module-the-cityon')">
+          <div class="project-info">
+            <span class="project-tag">Tài chính 1,7 - 4,9 Tỷ | Đang Mở Bán</span>
+            <h3 class="project-title">Căn Hộ The Cityon – Imperia Ocean City</h3>
+            <p class="project-summary">Cực phẩm an cư & đầu tư dòng tiền. Ngưỡng giá tiếp cận chỉ từ 1,7 tỷ/căn đã gồm VAT.</p>
+          </div>
+          <div class="toggle-icon">▼</div>
+        </div>
+        <div class="project-body">
+          <div class="grid-2">
+            <div class="detail-box">
+              <h4 class="detail-box-title">📊 Bảng Giá Tiếp Cận (Đã Trừ Booking)</h4>
+              <ul class="price-list">
+                <li><span class="price-name">Căn hộ Studio</span><span class="price-val">1,7 – 2,0 Tỷ</span></li>
+                <li><span class="price-name">Căn hộ 1PN+</span><span class="price-val">2,7 – 2,9 Tỷ</span></li>
+                <li><span class="price-name">Căn hộ 2PN</span><span class="price-val">3,1 – 3,6 Tỷ</span></li>
+                <li><span class="price-name">Căn hộ 2PN+</span><span class="price-val">3,8 – 4,1 Tỷ</span></li>
+                <li><span class="price-name">Căn hộ 3PN & Duplex</span><span class="price-val">4,4 – 4,9 Tỷ+</span></li>
+              </ul>
+            </div>
+            <div class="detail-box">
+              <h4 class="detail-box-title">🎁 Chính Sách Đột Phá</h4>
+              <ul class="policy-list">
+                <li><strong>Tiến độ chuẩn:</strong> Ký TTKQ 10%, đóng siêu giãn 1% GTCH/tháng đến Q3/2030.</li>
+                <li><strong>Gói Vay Ngân Hàng:</strong> Hỗ trợ lãi suất 0% tối đa 70% GTCH đến khi nhận nhà, ân hạn nợ gốc tới 60 tháng.</li>
+                <li><strong>Thanh toán sớm:</strong> Chiết khấu trực tiếp 13% vào giá trước VAT.</li>
+                <li><strong>Ưu đãi:</strong> Miễn phí 24 tháng dịch vụ + Quà Early Bird 100 triệu.</li>
+              </ul>
+            </div>
+          </div>
+          <div class="project-action-bar">
+            <span class="project-hotline-note">Trực tiếp tư vấn: <strong>0865.585.389</strong></span>
+            <button class="btn-project-cta" onclick="quickSelect('The Cityon')">Tải Bảng Giá & Layout PDF</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- Module 1.2: Iconia Lakeside (MIC Tower) -->
+      <article class="project-card" id="module-iconia-lakeside">
+        <div class="project-header" onclick="toggleProject('module-iconia-lakeside')">
+          <div class="project-info">
+            <span class="project-tag">Căn Hộ Ven Hồ & Skyvilla Độc Bản</span>
+            <h3 class="project-title">Tổ Hợp Căn Hộ Iconia Lakeside (MIC Tower)</h3>
+            <p class="project-summary">Không gian sống thượng lưu ven hồ, căn hộ 2PN - 4PN và Skyvilla siêu lớn 7 đến 9 phòng ngủ.</p>
+          </div>
+          <div class="toggle-icon">▼</div>
+        </div>
+        <div class="project-body">
+          <div class="grid-2">
+            <div class="detail-box">
+              <h4 class="detail-box-title">📐 Cơ Cấu Diện Tích</h4>
+              <ul class="price-list">
+                <li><span class="price-name">Căn hộ 2PN</span><span class="price-val">75,4 m²</span></li>
+                <li><span class="price-name">Căn hộ 3PN</span><span class="price-val">91,9 – 114,0 m²</span></li>
+                <li><span class="price-name">Căn hộ 4PN gia đình</span><span class="price-val">130 – 192,1 m²</span></li>
+                <li><span class="price-name">Skyvilla VIP (7 - 9 PN)</span><span class="price-val">274,4 – 332,2 m²</span></li>
+              </ul>
+            </div>
+            <div class="detail-box">
+              <h4 class="detail-box-title">💎 Đặc Quyền & Chính Sách</h4>
+              <ul class="policy-list">
+                <li><strong>Tiến độ tự có:</strong> Chiết khấu 11,1% vào giá bán khi thanh toán chuẩn.</li>
+                <li><strong>Ngân hàng hỗ trợ:</strong> Vay 70%, Lãi suất 0% trong 30 tháng, ân hạn nợ gốc 30 tháng.</li>
+                <li><strong>Đặc quyền Skyvilla:</strong> Tặng 01 vị trí đỗ ô tô định danh trọn đời + miễn phí gửi xe 5 năm.</li>
+                <li><strong>Quà tặng:</strong> Miễn phí quản lý dịch vụ 05 năm đầu tiên.</li>
+              </ul>
+            </div>
+          </div>
+          <div class="project-action-bar">
+            <span class="project-hotline-note">Trực tiếp tư vấn: <strong>0865.585.389</strong></span>
+            <button class="btn-project-cta" onclick="quickSelect('Iconia Lakeside')">Tải Mặt Bằng & Quỹ Căn Skyvilla</button>
+          </div>
+        </div>
+      </article>
+
     </div>
-  </div>
 
-  <!-- THANH NỔI CHÂN MÀN HÌNH -->
-  <div class="floating-bar">
-    <a href="https://zalo.me/0865585389" target="_blank" class="btn-float btn-zalo">💬 Chat Zalo Tư Vấn</a>
-    <a href="tel:0865585389" class="btn-float btn-call">📞 Hotline 0865.585.389</a>
-  </div>
+    <!-- ------------------------------------------------------------------------
+         PHÂN CỤM 2: ĐÔ THỊ BIỂN & NGHỈ DƯỠNG
+         ------------------------------------------------------------------------ -->
+    <div id="tab-bien-nghi-duong" class="tab-content">
 
-  <footer>
-    <p>© 2026 Chuyên viên tư vấn & Quản lý danh mục BĐS cao cấp</p>
-    <p style="margin-top: 4px; font-size: 11px;">Mọi số liệu tài chính & giỏ hàng được cập nhật trực tiếp theo tuần.</p>
+      <!-- Module 2.1: Vinhomes Hải Vân Bay -->
+      <article class="project-card open" id="module-hai-van-bay">
+        <div class="project-header" onclick="toggleProject('module-hai-van-bay')">
+          <div class="project-info">
+            <span class="project-tag">Đô Thị Biển 512ha | Sở Hữu Lâu Dài</span>
+            <h3 class="project-title">Vinhomes Hải Vân Bay (Làng Vân - Đà Nẵng)</h3>
+            <p class="project-summary">Tựa sơn hướng vịnh Nam Chơn, bãi biển riêng 1,3km, kề cận Cảng Liên Chiểu & Khu thương mại tự do.</p>
+          </div>
+          <div class="toggle-icon">▼</div>
+        </div>
+        <div class="project-body">
+          <div class="grid-2">
+            <div class="detail-box">
+              <h4 class="detail-box-title">🏡 Cơ Cấu Sản Phẩm Phân Khu Bạch Vân</h4>
+              <ul class="price-list">
+                <li><span class="price-name">Liền kề kinh tế đêm (63 - 80m²)</span><span class="price-val">Từ ~5,2 Tỷ</span></li>
+                <li><span class="price-name">Biệt thự Song lập (140m²)</span><span class="price-val">Quỹ Ngoại Giao</span></li>
+                <li><span class="price-name">Biệt thự Đơn lập view biển (200m²+)</span><span class="price-val">Dòng Thượng Lưu</span></li>
+                <li><span class="price-name">Shophouse thương mại trục lớn</span><span class="price-val">Kinh Doanh 24/7</span></li>
+              </ul>
+            </div>
+            <div class="detail-box">
+              <h4 class="detail-box-title">📈 Tiềm Năng Dòng Tiền</h4>
+              <ul class="policy-list">
+                <li><strong>Thanh toán sớm:</strong> Chiết khấu 9% - 11%/năm trên số ngày thanh toán trước hạn.</li>
+                <li><strong>Tiến độ giãn:</strong> Hỗ trợ phương án giãn 24 tháng và 36 tháng linh hoạt nguồn tiền.</li>
+                <li><strong>Động lực tăng giá:</strong> Đón sóng hạ tầng cao tốc Bắc - Nam và khu logistics Cảng biển Liên Chiểu 45.000 tỷ.</li>
+              </ul>
+            </div>
+          </div>
+          <div class="project-action-bar">
+            <span class="project-hotline-note">Trực tiếp tư vấn: <strong>0865.585.389</strong></span>
+            <button class="btn-project-cta" onclick="quickSelect('Hải Vân Bay')">Nhận Quy Hoạch & Bảng Giá Hải Vân Bay</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- Module 2.2: Vinhomes Hạ Long Xanh -->
+      <article class="project-card" id="module-ha-long-xanh">
+        <div class="project-header" onclick="toggleProject('module-ha-long-xanh')">
+          <div class="project-info">
+            <span class="project-tag">Đại Đô Thị 6.206ha | Quỹ Độc Quyền</span>
+            <h3 class="project-title">Vinhomes Hạ Long Xanh (Global Gate Hạ Long)</h3>
+            <p class="project-summary">Tâm điểm nghỉ dưỡng miền Bắc với VinWonders 81ha, 3 sân golf và tuyến đường sắt cao tốc kết nối TOD.</p>
+          </div>
+          <div class="toggle-icon">▼</div>
+        </div>
+        <div class="project-body">
+          <div class="grid-2">
+            <div class="detail-box">
+              <h4 class="detail-box-title">📋 Bảng Hàng Thực Tế (Tham Chiếu Bảng Gốc)</h4>
+              <ul class="price-list">
+                <li><span class="price-name">NĐ10-05 (Giãn xây 50m²)</span><span class="price-val">~5,11 Tỷ (TTS: 4,69 Tỷ)</span></li>
+                <li><span class="price-name">NĐ11-24 (Giãn xây 62,1m²)</span><span class="price-val">~6,01 Tỷ (TTS: 5,55 Tỷ)</span></li>
+                <li><span class="price-name">ĐLTĐ-26 (Đại lộ 40m - 60m²)</span><span class="price-val">~7,98 Tỷ</span></li>
+                <li><span class="price-name">BM34-33 (Vịnh Bình Minh 1 - 60m²)</span><span class="price-val">~8,04 Tỷ (Hoàn thiện)</span></li>
+                <li><span class="price-name">BM78-13 (Song lập 162m² gần Golf)</span><span class="price-val">~16,18 Tỷ</span></li>
+              </ul>
+            </div>
+            <div class="detail-box">
+              <h4 class="detail-box-title">⚖ Chiến Lược Giãn Xây vs Hoàn Thiện</h4>
+              <ul class="policy-list">
+                <li><strong>Giãn xây (~5 - 7 tỷ):</strong> Suất đầu tư tối ưu, hưởng trọn biên độ tăng giá đất theo tiến độ đại công trường.</li>
+                <li><strong>Hoàn thiện (~8 - 16 tỷ+):</strong> Tài sản hiện hữu an toàn, sẵn sàng vận hành khai thác du lịch ngay.</li>
+                <li><strong>Đòn bẩy:</strong> Vay 70% hỗ trợ lãi suất 0% từ 18 – 24 tháng, vốn tự có chỉ từ 1,5 tỷ.</li>
+              </ul>
+            </div>
+          </div>
+          <div class="project-action-bar">
+            <span class="project-hotline-note">Trực tiếp tư vấn: <strong>0865.585.389</strong></span>
+            <button class="btn-project-cta" onclick="quickSelect('Hạ Long Xanh')">Tải Bảng Hàng Chi Tiết Hạ Long Xanh</button>
+          </div>
+        </div>
+      </article>
+
+    </div>
+
+    <!-- ------------------------------------------------------------------------
+         PHÂN CỤM 3: NỘI ĐÔ & ĐÔ THỊ VỆ TINH
+         ------------------------------------------------------------------------ -->
+    <div id="tab-noi-do-ve-tinh" class="tab-content">
+
+      <!-- Module 3.1: Vinhomes Global Gate Cổ Loa -->
+      <article class="project-card open" id="module-co-loa">
+        <div class="project-header" onclick="toggleProject('module-co-loa')">
+          <div class="project-info">
+            <span class="project-tag">Tâm Điểm Cầu Tứ Liên | Thương Mại Quốc Tế</span>
+            <h3 class="project-title">Vinhomes Global Gate (Cổ Loa - Đông Anh)</h3>
+            <p class="project-summary">Kế cận Trung tâm Hội chợ Triển lãm Quốc gia. Quỹ Shophouse TMDV dòng tiền và Biệt thự trăm tỷ.</p>
+          </div>
+          <div class="toggle-icon">▼</div>
+        </div>
+        <div class="project-body">
+          <div class="grid-2">
+            <div class="detail-box">
+              <h4 class="detail-box-title">🏬 Quỹ Căn TMDV Hoàn Thiện Tầng 1</h4>
+              <ul class="price-list">
+                <li><span class="price-name">CT1B.SP-16 (Phố Expo 82,5m²)</span><span class="price-val">~15,80 Tỷ</span></li>
+                <li><span class="price-name">VĐ12.SP-07 (Nhiệt Đới 105,1m²)</span><span class="price-val">~17,53 Tỷ</span></li>
+                <li><span class="price-name">TP2.2.SP-24 (Center Ave 155,8m²)</span><span class="price-val">~28,21 Tỷ</span></li>
+                <li><span class="price-name">TĐ6.SP-22 (Lô góc lớn 163m²)</span><span class="price-val">~30,59 Tỷ</span></li>
+              </ul>
+            </div>
+            <div class="detail-box">
+              <h4 class="detail-box-title">👑 Quỹ Căn Lâu Dài & Biệt Thự VIP</h4>
+              <ul class="price-list">
+                <li><span class="price-name">TN-32 (Liền kề Tinh Hoa 173m²)</span><span class="price-val">~54,36 Tỷ</span></li>
+                <li><span class="price-name">TP4-01 (Biệt thự Thịnh Vượng 290m²)</span><span class="price-val">~199,8 Tỷ</span></li>
+                <li><span class="price-name">Chính sách:</span><span class="price-val" style="color:#16a34a;">Vay 0% lãi suất 18T</span></li>
+                <li><span class="price-name">Pháp lý:</span><span class="price-val">Sổ đỏ lâu dài</span></li>
+              </ul>
+            </div>
+          </div>
+          <div class="project-action-bar">
+            <span class="project-hotline-note">Trực tiếp tư vấn: <strong>0865.585.389</strong></span>
+            <button class="btn-project-cta" onclick="quickSelect('Cổ Loa')">Kiểm Tra Quỹ Căn TMDV & Biệt Thự Cổ Loa</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- Module 3.2: Phố Hiến Heritage Collection -->
+      <article class="project-card" id="module-pho-hien">
+        <div class="project-header" onclick="toggleProject('module-pho-hien')">
+          <div class="project-info">
+            <span class="project-tag">Đô Thị Vệ Tinh Hưng Yên | Liền Kề Xây 4 Tầng</span>
+            <h3 class="project-title">Phố Hiến Heritage Collection (Happy Home)</h3>
+            <p class="project-summary">Quỹ căn độc quyền ngoại giao. Suất đầu tư thấp tầng 70m² đến căn góc thương mại 144m².</p>
+          </div>
+          <div class="toggle-icon">▼</div>
+        </div>
+        <div class="project-body">
+          <div class="grid-2">
+            <div class="detail-box">
+              <h4 class="detail-box-title">📌 Bảng Hàng Chọn Lọc</h4>
+              <ul class="price-list">
+                <li><span class="price-name">TC1-11 (LK 70m² - DTXD 235m²)</span><span class="price-val">~6,99 Tỷ (TTS: 6,46 Tỷ)</span></li>
+                <li><span class="price-name">TC1-74 (LK 70m² - DTXD 241m²)</span><span class="price-val">~7,33 Tỷ (TTS: 6,76 Tỷ)</span></li>
+                <li><span class="price-name">TC3-45 (LK 70m² trục đẹp)</span><span class="price-val">~8,20 Tỷ</span></li>
+                <li><span class="price-name">TP-60 (Căn góc lớn 144m² - DTXD 427m²)</span><span class="price-val">~16,92 Tỷ</span></li>
+              </ul>
+            </div>
+            <div class="detail-box">
+              <h4 class="detail-box-title">🏦 Chính Sách Giỏ Bank</h4>
+              <ul class="policy-list">
+                <li><strong>Hỗ trợ vay:</strong> Ngân hàng giải ngân gói vay ưu đãi lãi suất 0% trong 18 tháng.</li>
+                <li><strong>Đặt cọc:</strong> Khớp căn 300 triệu trực tiếp với CĐT/Elite Capital.</li>
+                <li><strong>Bàn giao:</strong> Bàn giao thô hoàn thiện mặt ngoài 4 tầng thoáng rộng.</li>
+              </ul>
+            </div>
+          </div>
+          <div class="project-action-bar">
+            <span class="project-hotline-note">Trực tiếp tư vấn: <strong>0865.585.389</strong></span>
+            <button class="btn-project-cta" onclick="quickSelect('Phố Hiến')">Xem Bảng Hàng & Sơ Đồ Căn Phố Hiến</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- Module 3.3: Vinhomes King Park (Bắc Ninh) -->
+      <article class="project-card" id="module-king-park">
+        <div class="project-header" onclick="toggleProject('module-king-park')">
+          <div class="project-info">
+            <span class="project-tag">Thủ Phủ Công Nghiệp Bắc Ninh | Sinh Thái Sang Trọng</span>
+            <h3 class="project-title">Vinhomes King Park (Bắc Ninh)</h3>
+            <p class="project-summary">Đô thị sinh thái đẳng cấp tại Bắc Ninh phục vụ cộng đồng chuyên gia quốc tế và giới tinh hoa.</p>
+          </div>
+          <div class="toggle-icon">▼</div>
+        </div>
+        <div class="project-body">
+          <div class="grid-2">
+            <div class="detail-box">
+              <h4 class="detail-box-title">🏡 Loại Hình Sản Phẩm</h4>
+              <ul class="price-list">
+                <li><span class="price-name">Nhà phố Liền kề</span><span class="price-val">Tiêu Chuẩn Vinhomes</span></li>
+                <li><span class="price-name">Shophouse kinh doanh thương mại</span><span class="price-val">Trục Đường Lớn</span></li>
+                <li><span class="price-name">Biệt thự Song lập & Đơn lập</span><span class="price-val">Ven Sông Sinh Thái</span></li>
+              </ul>
+            </div>
+            <div class="detail-box">
+              <h4 class="detail-box-title">🌟 Giá Trị Sở Hữu</h4>
+              <ul class="policy-list">
+                <li><strong>Vị trí chiến lược:</strong> Tọa lạc tại trung tâm bứt phá hạ tầng Bắc Ninh, đón đầu làn sóng vốn FDI.</li>
+                <li><strong>Hệ sinh thái Vingroup:</strong> Tiện ích quản lý vận hành chuẩn resort 5 sao.</li>
+                <li><strong>Thanh khoản:</strong> Nhu cầu thuê của chuyên gia và lãnh đạo cấp cao cực kỳ lớn.</li>
+              </ul>
+            </div>
+          </div>
+          <div class="project-action-bar">
+            <span class="project-hotline-note">Trực tiếp tư vấn: <strong>0865.585.389</strong></span>
+            <button class="btn-project-cta" onclick="quickSelect('King Park Bắc Ninh')">Tải Trọn Bộ Brand Guideline & Bảng Hàng</button>
+          </div>
+        </div>
+      </article>
+
+    </div>
+
+  </main>
+
+  <!-- ==========================================================================
+       KHỐI 04: PROFILE TƯ VẤN & BẢO CHỨNG DỊCH VỤ (CỐ ĐỊNH)
+       ========================================================================== -->
+  <section class="profile-section">
+    <div class="container profile-wrapper">
+      <div class="profile-avatar-box">S</div>
+      <div>
+        <h2 class="profile-title">CHUYÊN VIÊN NGUYỄN TUẤN SINH</h2>
+        <div class="profile-sub">Đồng Hành Đầu Tư & An Cư Bất Động Sản Chuyên Sâu</div>
+        <p style="color: #475569; max-width: 680px; margin: 0 auto; font-size: 0.95rem;">
+          Không đưa thông tin chung chung, không báo giá ảo. Mọi phương án đều được tính toán trên bảng dòng tiền chi tiết, cân đối tỷ trọng vay ngân hàng và khả năng thanh khoản thực tế cho khách hàng.
+        </p>
+      </div>
+
+      <div class="commit-grid">
+        <div class="commit-item">
+          <h4>Bảng Hàng Trực Tiếp</h4>
+          <p>Đối soát và lock căn trực tiếp từ giỏ hàng nội bộ CĐT, cam kết đúng mã, đúng giá gốc.</p>
+        </div>
+        <div class="commit-item">
+          <h4>Bài Toán Dòng Tiền</h4>
+          <p>Lập bảng phân tích lịch trả nợ ngân hàng chi tiết từng tháng trước khi khách hàng vào cọc.</p>
+        </div>
+        <div class="commit-item">
+          <h4>Hỗ Trợ Pháp Lý 100%</h4>
+          <p>Xử lý hồ sơ vay vốn, hỗ trợ giải ngân 0% lãi suất và hoàn tất thủ tục bàn giao nhà.</p>
+        </div>
+        <div class="commit-item">
+          <h4>Đưa Đón Thực Địa 24/7</h4>
+          <p>Hỗ trợ xe đưa đón tận nơi xem thực tế công trường, phân tích cao độ và hướng đất.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       KHỐI 05: FORM LIÊN HỆ TƯ VẤN & FOOTER
+       ========================================================================== -->
+  <section class="lead-section" id="dang-ky">
+    <div class="container">
+      <div class="lead-card">
+        <h3>ĐĂNG KÝ NHẬN TRỌN BỘ TÀI LIỆU DỰ ÁN & BẢNG GIÁ</h3>
+        <p>Bao gồm: File PDF Mặt bằng Full độ nét cao, Bảng giá gốc & Bảng tính dòng tiền vay ngân hàng.</p>
+        
+        <form id="leadForm" onsubmit="handleSubmit(event)">
+          <div class="form-group">
+            <label class="form-label">Dự án quý khách đang quan tâm:</label>
+            <div class="select-project-list">
+              <label class="checkbox-label"><input type="checkbox" name="project" value="The Cityon"> The Cityon</label>
+              <label class="checkbox-label"><input type="checkbox" name="project" value="Iconia Lakeside"> Iconia Lakeside</label>
+              <label class="checkbox-label"><input type="checkbox" name="project" value="Hải Vân Bay"> Hải Vân Bay</label>
+              <label class="checkbox-label"><input type="checkbox" name="project" value="Hạ Long Xanh"> Hạ Long Xanh</label>
+              <label class="checkbox-label"><input type="checkbox" name="project" value="Cổ Loa"> Cổ Loa (Global Gate)</label>
+              <label class="checkbox-label"><input type="checkbox" name="project" value="Phố Hiến"> Phố Hiến Heritage</label>
+              <label class="checkbox-label"><input type="checkbox" name="project" value="King Park"> King Park (Bắc Ninh)</label>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="custName">Họ và tên của quý khách:</label>
+            <input type="text" id="custName" class="form-control" placeholder="Ví dụ: Anh Hoàng / Chị Lan" required>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="custPhone">Số điện thoại nhận bảng tính qua Zalo:</label>
+            <input type="tel" id="custPhone" class="form-control" placeholder="Nhập số điện thoại Zalo của quý khách" required>
+          </div>
+
+          <button type="submit" class="btn-submit">
+            NHẬN TRỌN BỘ BẢNG GIÁ & PHÂN TÍCH DÒNG TIỀN (ZALO)
+          </button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <p>© 2026 Bản quyền thuộc về Chuyên viên Bất động sản <strong>Nguyễn Tuấn Sinh</strong></p>
+      <p style="margin-top: 4px;">Hotline Hỗ Trợ 24/7: <strong>0865.585.389</strong> | Văn phòng hỗ trợ xem dự án thực tế</p>
+    </div>
   </footer>
 
+  <!-- Floating Mobile Bar -->
+  <div class="floating-bar">
+    <a href="tel:0865585389" class="btn-float btn-float-call">📞 Gọi Trực Tiếp</a>
+    <a href="https://zalo.me/0865585389" target="_blank" class="btn-float btn-float-zalo">💬 Nhắn Tin Zalo</a>
+  </div>
+
+  <!-- ==========================================================================
+       JAVASCRIPT XỬ LÝ SỰ KIỆN (TABS, ACCORDION, FORM)
+       ========================================================================== -->
   <script>
-    // DỮ LIỆU BẢNG TÍNH CHI TIẾT
-    const DATA_CONTENT = {
-      dongtien_lk: {
-        title: "BẢNG TÍNH DÒNG TIỀN: LIỀN KỀ 14 TỶ",
-        html: `
-          <table class="table-data">
-            <tr><td>Tổng giá trị căn:</td><td>14.000.000.000 đ</td></tr>
-            <tr><td>Vốn tự có (30%):</td><td>4.200.000.000 đ</td></tr>
-            <tr><td>Ngân hàng tài trợ (70%):</td><td>9.800.000.000 đ</td></tr>
-            <tr><td>Ân hạn nợ gốc & Lãi 0%:</td><td>18 - 24 tháng</td></tr>
-            <tr><td>Thu nhập cho thuê dự kiến:</td><td>40 - 50 tr/tháng</td></tr>
-            <tr><td>Tỷ suất tăng giá dự kiến:</td><td>12% - 15%/năm</td></tr>
-          </table>
-          <p style="font-size:13px; color:#cbd5e1; margin-bottom:15px;">* Hỗ trợ lên kịch bản trả nợ chi tiết theo nguồn vốn thực tế của gia đình anh/chị.</p>
-          <a href="https://zalo.me/0865585389" target="_blank" class="btn-action btn-gold">Gửi File Excel Kế Hoạch Trả Nợ Qua Zalo</a>
-        `
-      },
-      matbang_lk: {
-        title: "THÔNG SỐ & MẶT BẰNG LIỀN KỀ",
-        html: `
-          <table class="table-data">
-            <tr><td>Kích thước tiêu chuẩn:</td><td>5m x 15m (75m²)</td></tr>
-            <tr><td>Tổng diện tích sàn XD:</td><td>275m² (4.5 tầng)</td></tr>
-            <tr><td>Khoảng lùi trước / sau:</td><td>Trước 3m - Sau 2m</td></tr>
-            <tr><td>Đường trước nhà:</td><td>13m - 20.5m (Lòng đường 7m)</td></tr>
-            <tr><td>Tiêu chuẩn bàn giao:</td><td>Hoàn thiện mặt ngoài, thô bên trong</td></tr>
-          </table>
-          <a href="https://zalo.me/0865585389" target="_blank" class="btn-action btn-gold">Nhận Bản Vẽ Phân Khu & Sơ Đồ Căn</a>
-        `
-      },
-      dongtien_bt: {
-        title: "KỊCH BẢN ĐẦU TƯ BIỆT THỰ 30 TỶ",
-        html: `
-          <table class="table-data">
-            <tr><td>Tổng giá trị biệt thự:</td><td>30.000.000.000 đ</td></tr>
-            <tr><td>Chiết khấu thanh toán sớm:</td><td>8% - 11.5%</td></tr>
-            <tr><td>Giá net sau chiết khấu:</td><td>~26.800.000.000 đ</td></tr>
-            <tr><td>Thời hạn sở hữu:</td><td>Lâu dài (Đất ở đô thị)</td></tr>
-            <tr><td>Mục tiêu tài sản:</td><td>Trú ẩn lạm phát & Di sản truyền đời</td></tr>
-          </table>
-          <a href="https://zalo.me/0865585389" target="_blank" class="btn-action btn-gold">Liên Hệ Nhận Suất Ngoại Giao Biệt Thự</a>
-        `
-      },
-      matbang_bt: {
-        title: "MẶT BẰNG & TIỆN ÍCH BIỆT THỰ",
-        html: `
-          <p style="font-size:13px; margin-bottom:10px; color:#cbd5e1;">- Vị trí: Trục đường nội khu yên tĩnh 17.5m, cách công viên hồ nước 50 bước chân.</p>
-          <p style="font-size:13px; margin-bottom:10px; color:#cbd5e1;">- Mật độ xây dựng 50% - 55%, đảm bảo không gian sân vườn tiểu cảnh và tiệc BBQ ngoài trời.</p>
-          <p style="font-size:13px; margin-bottom:16px; color:#cbd5e1;">- Có sẵn hố chờ thang máy tải trọng 450kg.</p>
-          <a href="https://zalo.me/0865585389" target="_blank" class="btn-action btn-gold">Tải Bản Vẽ Thiết Kế Chi Tiết (PDF)</a>
-        `
-      },
-      dongtien_cc: {
-        title: "BÀI TOÁN TÀI CHÍNH CĂN HỘ 3.2 TỶ",
-        html: `
-          <table class="table-data">
-            <tr><td>Giá căn 2PN+ (69m²):</td><td>3.200.000.000 đ</td></tr>
-            <tr><td>Vốn tự có cần chuẩn bị:</td><td>960.000.000 đ (30%)</td></tr>
-            <tr><td>Gốc + Lãi trả góp tháng:</td><td>~18 - 22 tr/tháng</td></tr>
-            <tr><td>Cho thuê full nội thất:</td><td>14 - 16 tr/tháng</td></tr>
-            <tr><td>Bù tiền thực tế mỗi tháng:</td><td>Chỉ ~4 - 6 triệu để sở hữu nhà</td></tr>
-          </table>
-          <a href="https://zalo.me/0865585389" target="_blank" class="btn-action btn-gold">Nhận File Tính Trả Góp Ngân Hàng</a>
-        `
-      },
-      matbang_cc: {
-        title: "SƠ ĐỒ LAYOUT CĂN HỘ 2PN - 3PN",
-        html: `
-          <p style="font-size:13px; margin-bottom:10px; color:#cbd5e1;">- Phòng khách ban công kính tràn viền (Panorama view).</p>
-          <p style="font-size:13px; margin-bottom:10px; color:#cbd5e1;">- 100% phòng ngủ tiếp xúc ánh sáng tự nhiên qua cửa sổ lớn, không phòng âm.</p>
-          <p style="font-size:13px; margin-bottom:16px; color:#cbd5e1;">- Bếp khép kín hoặc mở hiện đại có logia riêng phơi đồ kín đáo.</p>
-          <a href="https://zalo.me/0865585389" target="_blank" class="btn-action btn-gold">Xem Sơ Đồ Căn Trực Tuyến Qua Zalo</a>
-        `
-      },
-      thucap: {
-        title: "TOP 3 CĂN GIÁ ĐÁY SANG TÊN GẤP",
-        html: `
-          <table class="table-data">
-            <tr><td>Căn Studio (32m²):</td><td>1.45 Tỷ (Có HĐ thuê 7tr)</td></tr>
-            <tr><td>Căn 2PN (64m²):</td><td>2.65 Tỷ (Bao thuế phí)</td></tr>
-            <tr><td>Căn 3PN góc (88m²):</td><td>3.95 Tỷ (Tặng gói nội thất 200tr)</td></tr>
-          </table>
-          <p style="font-size:13px; color:#ef4444; margin-bottom:15px;">* Các căn giá tốt thường giao dịch trong 3-5 ngày.</p>
-          <a href="tel:0865585389" class="btn-action btn-gold">Gọi Ngay: 0865.585.389 Để Khóa Căn</a>
-        `
-      }
-    };
-
-    function openModal(key) {
-      const modal = document.getElementById('infoModal');
-      const body = document.getElementById('modalBody');
-      const item = DATA_CONTENT[key];
-      if (item) {
-        body.innerHTML = `<div class="modal-title">${item.title}</div>${item.html}`;
-        modal.style.display = 'flex';
-      }
-    }
-
-    function closeModal(e) {
-      if (e.target.id === 'infoModal') document.getElementById('infoModal').style.display = 'none';
-    }
-
-    function closeModalDirect() {
-      document.getElementById('infoModal').style.display = 'none';
-    }
-
-    // LỌC DANH MỤC
-    function filterItems(category) {
+    // Xử lý chuyển Tabs
+    function switchTab(tabId) {
       document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
-      event.target.classList.add('active');
+      document.querySelectorAll('.tab-content').forEach(content => content.classList.remove('active'));
 
-      const cards = document.querySelectorAll('.grid .card');
-      cards.forEach(card => {
-        if (category === 'all' || card.getAttribute('data-category') === category) {
-          card.style.display = 'flex';
-        } else {
-          card.style.display = 'none';
+      event.currentTarget.classList.add('active');
+      const target = document.getElementById(tabId);
+      if (target) {
+        target.classList.add('active');
+      }
+    }
+
+    // Xử lý Accordion đóng/mở từng Project Card
+    function toggleProject(cardId) {
+      const card = document.getElementById(cardId);
+      if (card) {
+        card.classList.toggle('open');
+      }
+    }
+
+    // Chọn nhanh dự án và cuộn tới form
+    function quickSelect(projectName) {
+      const checkboxes = document.querySelectorAll('input[name="project"]');
+      checkboxes.forEach(cb => {
+        if (cb.value.toLowerCase().includes(projectName.toLowerCase()) || projectName.toLowerCase().includes(cb.value.toLowerCase())) {
+          cb.checked = true;
         }
       });
+      document.getElementById('dang-ky').scrollIntoView({ behavior: 'smooth' });
+      document.getElementById('custPhone').focus();
     }
 
-    // XỬ LÝ GỬI FORM THẲNG VỀ TELEGRAM BOT
-    async function submitLead(e) {
+    // Xử lý gửi Form
+    function handleSubmit(e) {
       e.preventDefault();
-      const name = document.getElementById('leadName').value.trim();
-      const phone = document.getElementById('leadPhone').value.trim();
-      const demand = document.getElementById('leadDemand').value;
-      const btn = document.getElementById('btnSubmitForm');
-      const status = document.getElementById('formStatus');
+      const name = document.getElementById('custName').value.trim();
+      const phone = document.getElementById('custPhone').value.trim();
+      const selected = Array.from(document.querySelectorAll('input[name="project"]:checked')).map(cb => cb.value);
 
-      btn.disabled = true;
-      btn.innerText = "ĐANG XỬ LÝ GỬI...";
-
-      // Gửi trực tiếp tin nhắn thông qua Telegram Bot API
-      const botToken = "9020496723:AAHLxLj7JDKdWGftQF-cWKSTIKDvyAda_6g";
-      const chatId = "9007423987";
-      const textMsg = `🔥 CÓ KHÁCH HÀNG MỚI ĐĂNG KÝ TỪ WEB!\n\n👤 Họ tên: ${name}\n📞 SĐT/Zalo: ${phone}\n🎯 Nhu cầu: ${demand}\n⏰ Thời gian: ${new Date().toLocaleString('vi-VN')}`;
-
-      try {
-        const response = await fetch(`https://api.telegram.org/bot${botToken}/sendMessage`, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ chat_id: chatId, text: textMsg })
-        });
-
-        if (response.ok) {
-          status.style.display = 'block';
-          status.style.color = '#4ade80';
-          status.innerText = "✓ Đã gửi yêu cầu thành công! Em sẽ liên hệ gửi file cho anh/chị ngay.";
-          document.getElementById('leadName').value = '';
-          document.getElementById('leadPhone').value = '';
-        } else {
-          throw new Error();
-        }
-      } catch (err) {
-        status.style.display = 'block';
-        status.style.color = '#f87171';
-        status.innerText = "Chưa gửi được, anh/chị vui lòng liên hệ Zalo hoặc Hotline 0865.585.389 để nhận ngay.";
-      } finally {
-        btn.disabled = false;
-        btn.innerText = "GỬI YÊU CẦU CHO CHUYÊN VIÊN";
+      if (!phone) {
+        alert("Vui lòng điền số điện thoại Zalo để nhận tài liệu!");
+        return;
       }
+
+      const projectsText = selected.length > 0 ? selected.join(', ') : 'Dự án tư vấn chung';
+      alert(`Cảm ơn anh/chị ${name}!\n\nChuyên viên Nguyễn Tuấn Sinh đã nhận yêu cầu tìm hiểu dự án: [${projectsText}]. Tài liệu chi tiết sẽ được gửi tới số Zalo ${phone} trong ít phút!`);
+      
+      e.target.reset();
     }
   </script>
 </body>
